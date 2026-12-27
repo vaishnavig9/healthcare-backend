@@ -11,9 +11,39 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import com.healthcare.backend.security.JwtAuthenticationFilter;
 import com.healthcare.backend.security.JwtUtil;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
+	
+	@Bean
+	public CorsConfigurationSource corsConfigurationSource() {
+
+	    CorsConfiguration configuration = new CorsConfiguration();
+
+	    configuration.setAllowedOrigins(
+	        java.util.List.of("https://healthcare-frontend-taupe.vercel.app")
+	    );
+
+	    configuration.setAllowedMethods(
+	        java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+	    );
+
+	    configuration.setAllowedHeaders(
+	        java.util.List.of("*")
+	    );
+
+	    configuration.setAllowCredentials(true);
+
+	    UrlBasedCorsConfigurationSource source =
+	        new UrlBasedCorsConfigurationSource();
+
+	    source.registerCorsConfiguration("/**", configuration);
+
+	    return source;
+	}
 
     @Bean
     public SecurityFilterChain securityFilterChain(
@@ -43,6 +73,8 @@ public class SecurityConfig {
                         "/api/admin/login",
                         "/api/patients/register"
                 ).permitAll()
+                
+                
 
                 // Public doctor listing
                 .requestMatchers(HttpMethod.GET, "/api/doctors/**").permitAll()
@@ -66,8 +98,9 @@ public class SecurityConfig {
                 // Admin appointment management
                 .requestMatchers("/api/appointments/**").hasRole("ADMIN")
 
-                // All other requests blocked
-                .anyRequest().denyAll()
+                
+             // All other requests require authentication
+                .anyRequest().authenticated()
             )
 
             .addFilterBefore(
