@@ -24,8 +24,11 @@ public class SecurityConfig {
 	    CorsConfiguration configuration = new CorsConfiguration();
 
 	    configuration.setAllowedOrigins(
-	        java.util.List.of("https://healthcare-frontend-taupe.vercel.app")
-	    );
+        java.util.List.of(
+        "https://healthcare-frontend-taupe.vercel.app",
+        "https://healthcareplus-app.vercel.app"
+    )
+);
 
 	    configuration.setAllowedMethods(
 	        java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
